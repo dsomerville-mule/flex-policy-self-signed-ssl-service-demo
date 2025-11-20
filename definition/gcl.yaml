@@ -1,0 +1,27 @@
+---
+apiVersion: gateway.mulesoft.com/v1alpha1
+kind: Extension
+metadata:
+  labels:
+    title: https-self-signed-test
+    category: Custom
+spec:
+  extends:
+    - name: extension-definition
+      namespace: default
+  properties:
+    service:
+      type: object
+      properties:
+        name:
+          type: string
+        namespace:
+          type: string
+        url:
+          type: string
+      required:
+        - name
+        - namespace
+        - url
+  required:
+    - service

@@ -1,0 +1,52 @@
+
+# Copyright 2023 Salesforce, Inc. All rights reserved.
+---
+# Service that will be used by the policy.
+apiVersion: gateway.mulesoft.com/v1alpha1
+kind: Service
+metadata:
+  name: tls-calls
+  namespace: default
+spec:
+  # GCE
+  address: https://146.198.172.125:51005/
+  # Local
+  # address: https://host.docker.internal:8443/
+---
+# Tls configuration for the service used by the policy.
+apiVersion: gateway.mulesoft.com/v1alpha1
+kind: PolicyBinding
+metadata:
+  name: ingress-http-tls
+  namespace: default  
+spec:
+  targetRef:
+    kind: Service
+    name: tls-calls
+    namespace: default
+  policyRef:
+    name: tls-outbound
+  config:
+    skipValidation: true # Disable mtls
+    trustedCA: | # Custom certificate for the outbound request
+      -----BEGIN CERTIFICATE-----
+      MIIDdDCCAlygAwIBAgIJAP2wj06P/ybeMA0GCSqGSIb3DQEBCwUAMGgxCzAJBgNV
+      BAYTAlVTMRAwDgYDVQQIEwdNeVN0YXRlMQ8wDQYDVQQHEwZNeUNpdHkxEjAQBgNV
+      BAoTCU15Q29tcGFueTEOMAwGA1UECxMFTXlPcmcxEjAQBgNVBAMTCWxvY2FsaG9z
+      dDAeFw0yNTA0MDQwODI3MTRaFw0zNTA0MDIwODI3MTRaMGgxCzAJBgNVBAYTAlVT
+      MRAwDgYDVQQIEwdNeVN0YXRlMQ8wDQYDVQQHEwZNeUNpdHkxEjAQBgNVBAoTCU15
+      Q29tcGFueTEOMAwGA1UECxMFTXlPcmcxEjAQBgNVBAMTCWxvY2FsaG9zdDCCASIw
+      DQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAOwK68JtdXJDK28Jep4jdXHht5+X
+      eq5pYl8Dlg0uqbBWhku/CT9ystqauNXc8+989o2G7fDjaiUU2xsKzsXSaVK0RLz5
+      rZKAdGY2u1xg0pqk0QECnhMaQjWjmCqizjtORxyBt2FvByrcaDiwOZ9xKUZmCqBb
+      suktaYPn072uisN6cZbYzqjrLJpJ/wVyiPvxi6L8eJocXgJwc2f0h6DMUGwGLwvs
+      KVrCOh+BmKvJUuEQqzzHnwlTmD3QMV8qdQs8XlBQeUCGyFeJojY2OAsScu2LZc6W
+      6sJtl5clCeTju0S7AWpj/8mF/vtUY1bDbrH3rJftq+5FzdYz4rD9+9DehTECAwEA
+      AaMhMB8wHQYDVR0OBBYEFAoHglvhiKt1ocJzc49P195b6/37MA0GCSqGSIb3DQEB
+      CwUAA4IBAQC3xnrdFL1LIubvSZhjrePYYYqCHlV6AilHp2tEdMV4AdzhXSFOve6P
+      T6oSmjK8H0lI2DjDjXWPRPQq+GLYm50OU6kIFuiRrjC8TDTFkhgfhFbMrtof72is
+      lSQtFJs/IU4HX6TbePwEJPiuw+z+hmR3+tWHMGfehnCvI5C1gzS9pAkf4MKtnH4n
+      YR6pPZXloxcH10puIqa4V0B9yH7UgSLQsMwulV2Ew4OP7W+7b0K8Mn0d9N2Z/kVu
+      R6CDlM3dLx9qJXylc1qFTGsxZOetqB3YJzOH+Q7xscQBgX6b/2ESZrbfD/1e3bCp
+      GStqq1b5+3WWjn924g2MO2rou84lA07E
+      -----END CERTIFICATE-----

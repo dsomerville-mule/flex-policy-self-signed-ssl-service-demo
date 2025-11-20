@@ -1,0 +1,15 @@
+# Copyright 2023 Salesforce, Inc. All rights reserved.
+version: "3.3"
+
+services:
+  local-flex:
+    image: mulesoft/flex-gateway:1.9.0
+    #image: self-signed-cert-flex-gateway
+    ports:
+      - 8081:8081
+    volumes:
+      - ./config:/usr/local/share/mulesoft/flex-gateway/conf.d/
+#    environment:
+#      - FLEX_TLS_CERTIFICATE_PATH=/usr/local/share/mulesoft/flex-gateway/certs/service.crt
+  backend:
+    image: kennethreitz/httpbin
